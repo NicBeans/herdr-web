@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b1a45">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>herdr</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <link rel="stylesheet" href="/css/retro.css">
+</head>
+<body>
+  <div id="desktop">
+    <div id="dock"></div>
+    <div id="main"></div>
+  </div>
+
+  <nav id="taskbar" aria-label="Taskbar">
+    <button id="start" aria-haspopup="menu" aria-expanded="false"><span class="orb" aria-hidden="true"></span><span class="label">herdr</span></button>
+    <div id="tasks" role="tablist" aria-label="Open windows"></div>
+    <div id="tray">
+      <button id="tray-alert" class="tray-icon" hidden title="Agents need attention"></button>
+      <span id="tray-net" class="tray-icon" role="status" title="Connecting…"></span>
+      <span id="clock"></span>
+    </div>
+  </nav>
+
+  <div id="startmenu" role="menu" hidden>
+    <div class="sm-head"><span class="sm-avatar" aria-hidden="true"></span><span id="sm-user">…</span></div>
+    <div class="sm-cols">
+      <div class="sm-left">
+        <button role="menuitem" data-cmd="agents"><i class="ico ico-agents"></i><span><b>Agents</b><small>Every pane and what it's doing</small></span></button>
+        <button role="menuitem" data-cmd="session"><i class="ico ico-term"></i><span><b>Session</b><small>The full herdr TUI</small></span></button>
+        <div class="sm-sep"></div>
+        <div id="sm-recent"></div>
+      </div>
+      <div class="sm-right">
+        <button role="menuitemcheckbox" data-cmd="tile" aria-checked="false">Tile windows</button>
+        <button role="menuitem" data-cmd="bigger">Larger text</button>
+        <button role="menuitem" data-cmd="smaller">Smaller text</button>
+        <div class="sm-sep"></div>
+        <button role="menuitem" data-cmd="notify">Notifications…</button>
+        <button role="menuitem" data-cmd="about">Connection &amp; security…</button>
+      </div>
+    </div>
+    <div class="sm-foot"><button data-cmd="logoff"><i class="ico ico-logoff"></i>Log Off</button></div>
+  </div>
+
+  <div id="balloons" aria-live="polite"></div>
+
+  <script src="/vendor/xterm.js"></script>
+  <script src="/vendor/addon-fit.js"></script>
+  <script src="/vendor/addon-webgl.js"></script>
+  <script src="/vendor/addon-web-links.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+:root{color-scheme:dark}html,body{margin:0;height:100%}
+body{display:grid;place-items:center;font:12px Tahoma,"Segoe UI",Verdana,sans-serif;color:#dbe4ff;
+  background:radial-gradient(120% 70% at 50% 115%,#123a6e 0,#0b2150 45%,transparent 46%),linear-gradient(#0a1a4a,#050c24)}
+.win{width:min(360px,92vw);border:1px solid #06164a;border-radius:8px 8px 0 0;background:#1b44a6;padding:0 3px 3px;box-shadow:0 10px 40px #000a}
+.bar{height:28px;line-height:28px;padding:0 10px;color:#fff;font:bold 13px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0a1f5c;
+  background:linear-gradient(#4a7fe0,#2456c0 12%,#1a45a6 50%,#12378e 90%,#0e2c78);border-radius:7px 7px 0 0;margin:0 -3px}
+.body{background:#0b1533;padding:18px}
+form{display:grid;gap:12px}label{display:grid;gap:6px}
+input{font:13px Consolas,monospace;padding:6px 8px;background:#060d24;color:#dbe4ff;border:1px solid #3a5bb0;box-shadow:inset 1px 1px #000}
+input:focus{outline:1px dotted #8fb4ff;outline-offset:1px}
+button{justify-self:end;min-width:76px;padding:4px 12px;font:inherit;color:#fff;border:1px solid #0a1f5c;border-radius:3px;
+  background:linear-gradient(#5b86d8,#2c5bbd 45%,#1d4aa8 55%,#2a5ac2)}
+.err{color:#ff8a7a;margin:0 0 12px}
