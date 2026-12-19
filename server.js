@@ -210,13 +210,14 @@ function limiter(rate = 300, burst = 600) {
   return () => { const now = Date.now(); tokens = Math.min(burst, tokens + ((now - last) / 1000) * rate); last = now; if (tokens < 1) return false; tokens -= 1; return true; };
 }
 
-// /pty: a full herdr TUI client in a ConPTY.
+// /pty: a full herdr TUI client in a ConPTY. useConptyDll uses the conpty.dll bundled with node-pty:
+// the one built into Windows 10 drops mouse input, so clicks would never reach herdr.
 wssPty.on('connection', (ws, ctx) => {
   const cols = clamp(Number(ctx.url.searchParams.get('cols')), 20, 500, 120);
   const rows = clamp(Number(ctx.url.searchParams.get('rows')), 5, 300, 40);
   let term;
   try {
-    term = pty.spawn(herdrBin, sessionArgs, { name: 'xterm-256color', cols, rows, cwd: os.homedir(), env: childEnv(), useConpty: true });
+    term = pty.spawn(herdrBin, sessionArgs, { name: 'xterm-256color', cols, rows, cwd: os.homedir(), env: childEnv(), useConpty: true, useConptyDll: true });
   } catch (e) {
     ws.send(`\r\n\x1b[31mfailed to start herdr: ${e.message}\x1b[0m\r\n`);
     return ws.close();
